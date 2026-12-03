@@ -6,6 +6,7 @@
   <title>Solicitud de Retiro o Mantención · ALO Group</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/tour.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -179,6 +180,7 @@
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="js/tour.js"></script>
 <script>
   const URL_GET_CONTRATOS = "https://n8n.alo-group.com/webhook/get-contratos";
   const URL_ENVIAR_SOLICITUD = "https://n8n.alo-group.com/webhook/solicitudes-sap";
@@ -244,6 +246,32 @@
     }
     contratosData = contratosArray;
     equiposPorContrato = {};
+
+    setTimeout(() => AloTour.run([
+      {
+        title: 'Retiro o mantención',
+        text: 'Aquí ves tus contratos vigentes. Te mostramos cómo pedir un retiro o una mantención.',
+        button: 'Comenzar'
+      },
+      {
+        target: 'resultadosArea',
+        title: 'Elige un contrato',
+        text: 'Haz clic en un contrato para ver los equipos que tienes arrendados en él.',
+        button: 'Siguiente'
+      },
+      {
+        target: 'resultadosArea',
+        title: 'Marca el equipo y elige la acción',
+        text: 'Selecciona uno o más equipos con el casillero. "Retiro" puede ser de varios a la vez; "Servicio" (mantención) es de a uno solo.',
+        button: 'Siguiente'
+      },
+      {
+        title: 'Completa el formulario',
+        text: 'Indica nombre de contacto, teléfono y el motivo con el mayor detalle posible — eso es lo que recibe directo el técnico.',
+        button: 'Entendido'
+      }
+    ], 'alo_tour_mantencion_visto', 'mantencion'), 400);
+
     var tbody = document.getElementById('tablaBody');
     tbody.innerHTML = "";
     contratosData.forEach((contrato, index) => {

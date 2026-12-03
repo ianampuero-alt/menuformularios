@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Actualizar datos · ALO Group</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link rel="stylesheet" href="css/tour.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -216,7 +217,7 @@
         <form id="myForm">
 
             <h5>Datos de la empresa</h5>
-            <div class="grid">
+            <div class="grid" id="tour-form-empresa">
                 <div class="input-field" style="grid-column: span 2;">
                     <input id="RutEmpresa" type="text" class="validate" name="RutEmpresa" required readonly>
                     <label for="RutEmpresa" class="active">RUT empresa (sin puntos y con guion)</label>
@@ -288,7 +289,7 @@
             </div>
 
             <h5>Contacto 1 · Firmante o representante legal (RRLL)</h5>
-            <div class="contact-section grid">
+            <div class="contact-section grid" id="tour-form-firmante">
                 <div class="input-field"><input id="NombreAdq" type="text" name="NombreAdq" required><label for="NombreAdq" class="active">Nombre completo</label></div>
                 <div class="input-field">
                     <input id="RutAdq" type="text" name="RutAdq" required placeholder="12345678-9">
@@ -303,7 +304,7 @@
             </div>
 
             <h5>Contacto 2 · Pago a proveedores</h5>
-            <div class="contact-section grid">
+            <div class="contact-section grid" id="tour-form-pago">
                 <div class="input-field"><input id="NombrePago" type="text" name="NombrePago" required><label for="NombrePago" class="active">Nombre completo</label></div>
                 <div class="input-field"><input id="EmailPago" type="email" name="EmailPago" required><label for="EmailPago" class="active">Correo electrónico</label></div>
                 <div class="input-field" style="grid-column: span 2;">
@@ -312,7 +313,7 @@
                 </div>
             </div>
 
-            <div class="btn-container">
+            <div class="btn-container" id="tour-form-guardar">
                 <button class="btn waves-effect waves-light btn-submit" type="submit" name="action">
                     Guardar cambios
                     <i class="material-icons right">send</i>
@@ -325,6 +326,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="js/app.js"></script>
+    <script src="js/tour.js"></script>
 <script>
     const WEBHOOK_UPDATE_BP = 'https://n8n.alo-group.com/webhook/sap/updateBP';
 
@@ -385,6 +387,38 @@
         const parsed = JSON.parse(storedData);
         const clientData = parsed.data ? parsed.data : parsed;
         fillForm(clientData);
+
+        setTimeout(() => AloTour.run([
+            {
+                title: 'Actualiza tus datos',
+                text: 'Te mostramos qué significa cada sección antes de que edites algo.',
+                button: 'Comenzar'
+            },
+            {
+                target: 'tour-form-empresa',
+                title: 'Datos de la empresa',
+                text: 'El RUT viene precargado y no se edita. Revisa que la Razón social, Industria y dirección de facturación estén correctas.',
+                button: 'Siguiente'
+            },
+            {
+                target: 'tour-form-firmante',
+                title: 'Firmante o representante legal',
+                text: 'Quien firma documentos legales por tu empresa — no es necesariamente quien gestiona los pagos.',
+                button: 'Siguiente'
+            },
+            {
+                target: 'tour-form-pago',
+                title: 'Contacto de pago a proveedores',
+                text: 'Quien recibe las facturas y coordina los pagos con ALO.',
+                button: 'Siguiente'
+            },
+            {
+                target: 'tour-form-guardar',
+                title: 'Guarda tus cambios',
+                text: 'Solo se envían los campos que modificaste. Si no cambiaste nada, no pasa nada igual.',
+                button: 'Entendido'
+            }
+        ], 'alo_tour_formulario_visto', 'formulario'), 500);
 
         document.getElementById('btnBack').addEventListener('click', function() {
             window.location.href = 'menucliente.html';

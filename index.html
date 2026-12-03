@@ -883,6 +883,8 @@
                     sessionStorage.setItem('sapClientData', JSON.stringify(result.data));
                     sessionStorage.setItem('sapRut', userRutGlobal);
                     sessionStorage.setItem('alo_tour_visto', result.tourVisto ? 'true' : 'false');
+                    sessionStorage.setItem('alo_tour_formulario_visto', result.tourFormularioVisto ? 'true' : 'false');
+                    sessionStorage.setItem('alo_tour_mantencion_visto', result.tourMantencionVisto ? 'true' : 'false');
                     // Propagar al vocabulario unificado que usa el lado interno.
                     if (window.app) window.app.session.setCliente({
                         rut: userRutGlobal,
